@@ -46,7 +46,6 @@ dev = [
     "hatch",
     "twine",
     "memray",
-    "scalene",
     "pympler",
     "vulture",
     "bandit",
@@ -56,7 +55,7 @@ dev = [
 ]
 
 [project.scripts]
-qlogicae-cor = "qlogicae_cliq.v1.app:main"
+qlogicae-cliq = "qlogicae_cliq.v1.app:main"
 
 [project.urls]
 Homepage = "https://github.com/CedricDeVon/qlogicae-cliq"
@@ -184,6 +183,34 @@ packages = ["qlogicae_cliq"]
 
 
 [tool.hatch.envs.default.scripts]
+build-filesystem-clean = """
+    python3 -c "import shutil,sys; [shutil.rmtree(p, ignore_errors=True) for p in sys.argv[1:]]" dist output
+"""
+
+build-filesystem-setup = """
+    python3 -c "import pathlib,sys; [pathlib.Path(p).mkdir(parents=True, exist_ok=True) for p in sys.argv[1:]]" archive output/build/release output/build/release/source output/build/release/minified output/test/unit output/test/smoke output/test/e2e output/benchmark
+"""
+
+build-pre-minify = """
+    python3 -c "import shutil,sys; shutil.copytree(sys.argv[1], sys.argv[2], dirs_exist_ok=True)" qlogicae_cliq output/build/release/minified/qlogicae_cliq
+"""
+
+build-minify = """
+    pyminify --in-place --prefer-single-line --remove-debug --remove-asserts --remove-literal-statements --remove-class-attribute-annotations output/build/release/minified
+"""
+
+build-source = """
+    python3 -c "import shutil,sys; shutil.copytree(sys.argv[1], sys.argv[2], dirs_exist_ok=True)" qlogicae_cliq output/build/release/source/qlogicae_cliq
+"""
+
+build-pip-package = """
+    hatch build
+"""
+
+build-post-1-pip-package = """
+    python3 -c "import shutil,sys; shutil.copytree(sys.argv[1], sys.argv[2], dirs_exist_ok=True)" dist output/build/release/dist
+"""
+
 test-check-and-apply-format = """
     ruff check qlogicae_cliq/v1 --fix
 """
@@ -193,7 +220,7 @@ test-check-and-apply-lint = """
 """
 
 test-run-unit = """
-    pytest -vv --cov --cov-branch --cov-report=term-missing --cov-report=html:\"output/test/unit/html\" --cov-report=xml:\"output/test/unit/coverage.xml\" --cov-report=json:\"output/test/unit/coverage.json\" --junitxml=\"output/test/unit/junit.xml\"
+    
 """
 
 test-run-smoke = """

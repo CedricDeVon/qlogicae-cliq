@@ -102,11 +102,6 @@
 					Python
 				</p>
 			</li>
-			<li>
-				<p>
-					And more to come!
-				</p>
-			</li>
 		</ul>
 	</li>
 	<li>
@@ -117,6 +112,11 @@
 	<li>
 		<p>
 			Minimalistic external dependency usage. Prioritizes internal built-in dependencies over external 3rd party packages, libraries, frameworks, etc.
+		</p>
+	</li>
+	<li>
+		<p>
+			And more to come!
 		</p>
 	</li>
 </ul>
