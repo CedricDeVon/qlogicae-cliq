@@ -1,14 +1,14 @@
 
 def main():
     try:
-        import subprocess  # nosec B404
-        import sys  # nosec B404
+        import sys # nosec B404
+        import subprocess # nosec B404
         from pathlib import Path
 
         result = subprocess.run(
             [
                 sys.executable,
-                str(Path(__file__).resolve().parent / "app.py"),
+                str(Path(__file__).resolve().parent / "v1" / "main.py"),
                 *sys.argv[1:],
             ],
             check=False, # nosec B603

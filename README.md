@@ -9,7 +9,7 @@
 
 <div style="text-align: center;">
   <h1>QLogicae Cliq</h1>
-  <p style="font-style: italic;">The CLI framework for QLogicae projects</p>
+  <p style="font-style: italic;">A local, OS-independent, QLogicae Python project bundler</p>
   <div style="margin: 32px 64px;">
 
 <!-- Static Markdown Badges -->
@@ -67,7 +67,7 @@
 			</a>
 			</li>
 		</ul>
-    </li> 
+    </li>  
 </ul>
 </br>
 
@@ -80,10 +80,10 @@
   	🧾 Description
 </h3>
 <p style="font-style:italic">
-  	Is it really delusion to prepare if you knew what is about to come?
+  	<!-- Is it really delusion to prepare if you knew what is about to come? -->
 </p>
 <p>
-  	<strong>QLogicae Cliq</strong> is a CLI framework, composed of reusable features for QLogicae CLI applications.
+  	<!-- <strong>QLogicae Cliq</strong> is a CLI framework, composed of reusable features for QLogicae CLI applications. -->
 </p>
 <h3 id="about-core-features">
   	⚙️ Core Features
@@ -92,7 +92,7 @@
   	More will be added, eventually. What this project offers now are as follows:
 </p>
 <ul>
-	<li>
+	<!-- <li>
 		<p>
 			Various codebases across multiple programming languages:
 		</p>
@@ -100,6 +100,11 @@
 			<li>
 				<p>
 					Python
+				</p>
+			</li>
+			<li>
+				<p>
+					And more to come!
 				</p>
 			</li>
 		</ul>
@@ -113,12 +118,7 @@
 		<p>
 			Minimalistic external dependency usage. Prioritizes internal built-in dependencies over external 3rd party packages, libraries, frameworks, etc.
 		</p>
-	</li>
-	<li>
-		<p>
-			And more to come!
-		</p>
-	</li>
+	</li> -->
 </ul>
 
 </br>
@@ -140,7 +140,7 @@
 </h3>
 
 <p>
-  	The project is currently under the <a href="./LICENSE">MIT License</a>.
+  	The project is currently under the MIT License.
 </p>
 
 </br>
